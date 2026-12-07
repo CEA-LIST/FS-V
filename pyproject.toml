@@ -1,0 +1,68 @@
+[project]
+name = "fsv"
+version = "1.0.0"
+description = "FS-V: Feature Suppression for Vanishing - transferable vanishing attack on object detectors"
+readme = "README.md"
+license = { file = "LICENSE.txt" }
+requires-python = ">=3.11, <3.12"
+dependencies = [
+    # mmdetection and mmpose are workspace members without declared
+    # dependencies: their runtime requirements are listed here.
+    "torch==2.1.0",
+    "torchvision==0.16.0",
+    "mmcv==2.1.0",
+    "mmengine>=0.10.7,<0.11",
+    "mmdet",
+    "mmpose",
+    "mmpretrain==1.2.0",       # ConvNeXt (Mask R-CNN) and ViT (ViTPose) backbones
+    "numpy==1.26.4",
+    "pillow>=11.3.0",
+    "opencv-python",
+    "pycocotools>=2.0.10",
+    "xtcocotools>=1.14.3",
+    "panopticapi",
+    "scipy>=1.16.2",
+    "shapely>=2.1.2",
+    "six>=1.17.0",
+    "terminaltables>=3.1.10",
+    "json-tricks",
+    "munkres",
+    "matplotlib",
+    "tqdm>=4.67.1",
+    "setuptools>=80.9.0,<81",   # pkg_resources (removed in 81) is still imported by the MMPose stack
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["fsv"]
+
+# PyTorch 2.1 built for CUDA 12.1
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu121" }]
+torchvision = [{ index = "pytorch-cu121" }]
+mmdet = { workspace = true }
+mmpose = { workspace = true }
+panopticapi = { git = "https://github.com/cocodataset/panopticapi.git" }
+
+# MMDetection v3.2.0 and MMPose v1.3.2, cloned into third_party/ by scripts/setup_openmmlab.sh, installed editable
+[tool.uv.workspace]
+members = ["third_party/mmdetection", "third_party/mmpose"]
+
+[tool.uv]
+# prebuilt mmcv 2.1.0 wheels for torch 2.1 / CUDA 12.1
+find-links = ["https://download.openmmlab.com/mmcv/dist/cu121/torch2.1/index.html"]
+
+# mmpose's own requirements include chumpy, which needs pip at build time
+[tool.uv.extra-build-dependencies]
+chumpy = ["pip", "setuptools", "wheel"]
+
+[dependency-groups]
+dev = ["pytest"]

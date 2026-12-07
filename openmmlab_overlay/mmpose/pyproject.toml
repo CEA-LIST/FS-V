@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel", "torch"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mmpose"
+requires-python = ">=3.8"
+dynamic = [
+    "version",
+    "description",
+    "readme",
+    "classifiers",
+    "license",
+    "authors",
+    "dependencies",
+    "optional-dependencies"
+]
+
